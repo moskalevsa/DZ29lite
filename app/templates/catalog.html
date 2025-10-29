@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: blue;
+            color: yellow;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav  {
+            margin: 10px;
+            text-decoration: none;
+            background: lightgreen;
+            color: #433a3a;
+            text-align: center;
+        }
+        main {
+            padding: 20px;
+        }
+
+        footer {
+            background: blue;
+            color: yellow;
+            text-align: center;
+            margin-top: 20px;
+        }
+        section {
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+            background: lightgreen;
+            color: brown;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<header>
+<h1>Каталог товаров</h1>
+</header>
+<section>
+<ul>
+    {% for product in products %}
+    <li>
+        <strong>{{ product.name }}</strong><br>
+        Цена: {{ product.price }}<br>
+        <a href="#" onclick="addToCart('{{ product.id }}')">Добавить в корзину</a>
+    </li>
+    {% endfor %}
+</ul>
+<a href="/cart">Перейти в корзину</a>
+</section>
+
+<script>
+    function addToCart(productId) {
+        // Отправляем AJAX-запрос для добавления товара в корзину
+        fetch(`/cart/add/${productId}`, { method: 'POST' })
+            .then(response => response.json())
+            .then(data => {
+            alert('Товар добавлен в корзину');
+        });
+    }
+</script>
+</body>
+</html>
