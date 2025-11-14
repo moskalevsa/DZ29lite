@@ -1,9 +1,9 @@
 # main.py
 from fastapi import FastAPI
-from .database import Base, engine
-from .models import User, Product
+from app.database import Base, engine
+from app.models import User, Product
 # Если есть ваши роуты
-from .routes import admin, auth, frontend, orders, products
+from app.routes import admin, auth, frontend, orders, products
 
 # Создаём таблицы
 Base.metadata.create_all(bind=engine)
