@@ -1,5 +1,6 @@
 # models.py
 from .database import Base
+from sqlalchemy.orm import validates
 from sqlalchemy import Column, Integer, String, Float, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
 
@@ -19,23 +20,33 @@ class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String)
+    name = Column(String, nullable=False)
     description = Column(String, nullable=True)
-    price = Column(Float)
+    price = Column(Float, nullable=False)
     category_id = Column(Integer, ForeignKey("categories.id"))
+    @ validates('name')
+    def validate_name(self, key, name):
+        if not name:
+            raise ValueError("Наименование товара должно быть указано.")
+        return name
+    @ validates('price')
+    def validate_price(self, key, price):
+        if price < 0:
+            raise ValueError("Цена товара должна быть положительна.")
+        return price
 
 class Category(Base):
     __tablename__ = "categories"
 
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String)
+    name = Column(String, nullable=False)
 
 class Order(Base):
     __tablename__ = "orders"
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    total_price = Column(Float, default=0)
+    total_price = Column(Float, default=0, nullable=False)
     # user = relationship("User", back_populates="orders")
 
 class OrderItem(Base):
